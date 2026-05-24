@@ -4270,7 +4270,7 @@ function Home() {
                 <p className='text-xs text-white/60 sm:text-sm'>{date.split(" 2026")[0]}</p>
               </div>
               <div className='flex flex-col gap-2'>
-                <div className='flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between'>
+                <div className='flex  flex-row items-center justify-between'>
                   <div className='flex min-w-0 items-center gap-3'>
                     <div className='flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 p-1 sm:h-9 sm:w-9'>
                       { team1Name !=="TBC" ? <img className='h-full w-full object-contain' src={`https://res.cloudinary.com/digkgdovw/image/upload/v1715267905/iplTeamLogo/${teamImageIds[team1Name]}`}/> : "" }
@@ -4281,7 +4281,7 @@ function Home() {
                     matchScore?.team1Score ? <p className='text-sm font-semibold sm:text-base'>{matchScore?.team1Score?.inngs1.runs}/{matchScore?.team1Score?.inngs1.wickets}({matchScore?.team1Score?.inngs1.overs})</p> : ""
                   }
                 </div>
-                <div className='flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between'>
+                <div className='flex flex-row items-center justify-between'>
                   <div className='flex min-w-0 items-center gap-3'>
                     <div className='flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/10 p-1 sm:h-9 sm:w-9'>
                       { team2Name !=="TBC" ? <img className='h-full w-full object-contain' src={`https://res.cloudinary.com/digkgdovw/image/upload/v1715267905/iplTeamLogo/${teamImageIds[team2Name]}`}/> : "" }
