@@ -1979,38 +1979,40 @@ function PointsTable() {
                 </div>
             </div>:
             <>
-                <div className='rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-xs font-semibold text-white/75 sm:text-sm'>
-                    <div className='flex min-w-full flex-wrap items-center gap-x-3 gap-y-2 md:flex-nowrap'>
-                        <span className='min-w-[7rem] flex-1 sm:min-w-[9rem]'>Team</span>
-                        <span className='w-12 shrink-0 text-center sm:w-14'>M</span>
-                        <span className='w-12 shrink-0 text-center sm:w-14'>W</span>
-                        <span className='w-12 shrink-0 text-center sm:w-14'>L</span>
-                        <span className='w-12 shrink-0 text-center sm:w-14'>NRR</span>
-                        <span className='w-12 shrink-0 text-center sm:w-16'>Pts</span>
-                        <span className='hidden w-16 shrink-0 text-center md:flex sm:w-20'>Last 5</span>
+                <div className='rounded-2xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-white/75'>
+                    <div className='flex items-center justify-between gap-3'>
+                        <div className='flex items-center gap-3 min-w-0'>
+                            <span className='w-6 text-left text-sm font-medium text-white/85'>#</span>
+                            <span className='min-w-0 flex-1 truncate'>Team</span>
+                        </div>
+                        <div className='flex items-center gap-2'>
+                            <span className='w-8 text-center text-sm'>M</span>
+                            <span className='w-8 text-center text-sm'>W</span>
+                            <span className='w-8 text-center text-sm'>L</span>
+                            <span className='w-10 text-center text-sm hidden sm:inline'>NRR</span>
+                            <span className='w-10 text-center text-sm'>Pts</span>
+                        </div>
                     </div>
                 </div>
                 {tableData.map(({form, matchesLost, matchesPlayed,matchesWon, teamName,nrr,points},i)=>(
-                    <div className='mt-3 rounded-2xl border border-white/10 bg-white/5 p-4'>
-                        <div className='flex min-w-0 flex-wrap items-center gap-x-3 gap-y-3 md:flex-nowrap'>
-                            <span className='w-12 shrink-0 text-sm font-medium text-white/85 sm:w-16'>{i+1}</span>
-                            <div className='flex min-w-[7rem] flex-1 items-center gap-3 sm:min-w-[9rem]'>
-                                <div className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 p-1'>
-                                    <img className='h-full w-full object-contain' src={`https://res.cloudinary.com/digkgdovw/image/upload/v1715267905/iplTeamLogo/${teamImageIds[teamName]}`}/>
+                    <div className='mt-3 rounded-2xl border border-white/10 bg-white/5 px-3 py-3'>
+                        <div className='flex items-center justify-between gap-3'>
+                            <div className='flex items-center gap-3 min-w-0'>
+                                <span className='text-sm font-medium text-white/85 w-6 flex-shrink-0'>{i+1}</span>
+                                <div className='flex items-center gap-2 min-w-0'>
+                                    <div className='flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-white/10 p-1'>
+                                        <img className='h-full w-full object-contain' src={`https://res.cloudinary.com/digkgdovw/image/upload/v1715267905/iplTeamLogo/${teamImageIds[teamName]}`}/>
+                                    </div>
+                                    <span className='min-w-0 truncate text-sm font-medium text-white/90'>{teamName}</span>
                                 </div>
-                                <span className='min-w-0 truncate text-sm font-medium text-white/90'>{teamName}</span>
                             </div>
-                            <span className='w-12 shrink-0 text-center text-sm sm:w-14'>{matchesPlayed}</span>
-                            <span className='w-12 shrink-0 text-center text-sm sm:w-14'>{matchesWon}</span>
-                            <span className='w-12 shrink-0 text-center text-sm sm:w-14'>{matchesLost}</span>
-                            <span className='w-12 shrink-0 text-center text-sm sm:w-14'>{nrr}</span>
-                            <span className='w-12 shrink-0 text-center text-sm sm:w-16'>{points}</span>
-                            <div className='hidden w-16 shrink-0 md:flex justify-center gap-1 sm:w-20'>
-                                {form.map((data, index) => (
-                                    <span key={index}>
-                                        {data === "W" ? <i className="bi bi-check-circle-fill text-green-500"></i> : <i className="bi bi-x-circle-fill text-red-500"></i>}
-                                    </span>
-                                ))}
+
+                            <div className='flex items-center gap-2 text-sm'>
+                                <div className='w-8 text-center flex-shrink-0'>{matchesPlayed}</div>
+                                <div className='w-8 text-center flex-shrink-0'>{matchesWon}</div>
+                                <div className='w-8 text-center flex-shrink-0'>{matchesLost}</div>
+                                <div className='w-10 text-center hidden sm:inline flex-shrink-0'>{nrr}</div>
+                                <div className='w-10 text-center flex-shrink-0'>{points}</div>
                             </div>
                         </div>
                     </div>
